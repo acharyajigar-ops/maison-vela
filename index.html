@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON VELA — Luxury Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --charcoal: #1A1814;
+    --deep: #2C2921;
+    --gold: #B8955A;
+    --gold-light: #D4AE74;
+    --muted: #7A7570;
+    --border: rgba(26,24,20,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(250,248,244,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+
+  .nav-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .nav-actions svg {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    stroke: var(--muted);
+    fill: none;
+    transition: stroke 0.3s;
+  }
+
+  .nav-actions svg:hover { stroke: var(--charcoal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 8rem;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--border);
+  }
+
+  .hero-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 2rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 36ch;
+    margin-bottom: 3.5rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--charcoal);
+    color: var(--warm-white);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.5rem;
+    transition: background 0.3s, gap 0.3s;
+    width: fit-content;
+  }
+
+  .btn-primary:hover {
+    background: var(--deep);
+    gap: 1.5rem;
+  }
+
+  .btn-primary svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--border);
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.5rem;
+    transition: background 0.3s, border-color 0.3s;
+    width: fit-content;
+  }
+
+  .btn-outline:hover {
+    background: var(--cream);
+    border-color: var(--gold);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+
+  .hero-image-area {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hero SVG illustration */
+  .hero-illustration {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 4rem;
+    right: 4rem;
+    width: 120px;
+    height: 120px;
+    border: 1px solid rgba(184,149,90,0.4);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .hero-badge span:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .hero-badge span:last-child {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--charcoal);
+    padding: 1.2rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 22s linear infinite;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .marquee-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 7rem 8rem; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  /* FEATURED PRODUCTS */
+  .products-section { background: var(--warm-white); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .product-card {
+    cursor: pointer;
+    group: true;
+  }
+
+  .product-image {
+    aspect-ratio: 3/4;
+    background: var(--cream);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+
+  .product-image svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-tag-overlay {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--charcoal);
+    color: var(--warm-white);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .product-hover-btn {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(26,24,20,0.9);
+    color: var(--warm-white);
+    text-align: center;
+    padding: 0.85rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+
+  .product-image:hover .product-hover-btn {
+    transform: translateY(0);
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 0.35rem;
+  }
+
+  .product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .product-material {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .product-price {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+
+  /* CATEGORIES */
+  .categories-section {
+    background: var(--cream);
+    padding: 7rem 0;
+  }
+
+  .categories-header {
+    padding: 0 8rem;
+    margin-bottom: 3rem;
+  }
+
+  .categories-scroll {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 0 8rem;
+  }
+
+  .category-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .category-image {
+    aspect-ratio: 4/5;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .category-image svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease;
+  }
+
+  .category-card:hover .category-image svg {
+    transform: scale(1.04);
+  }
+
+  .category-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 3rem 2rem 2rem;
+    background: linear-gradient(to top, rgba(26,24,20,0.85), transparent);
+  }
+
+  .category-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--warm-white);
+    margin-bottom: 0.25rem;
+  }
+
+  .category-count {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* EDITORIAL STRIP */
+  .editorial {
+    background: var(--charcoal);
+    color: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 60vh;
+  }
+
+  .editorial-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 6rem 6rem 8rem;
+  }
+
+  .editorial-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .editorial-tag::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .editorial-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .editorial-title em { font-style: italic; color: var(--gold-light); }
+
+  .editorial-text {
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.55);
+    max-width: 40ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .editorial-visual {
+    background: #2C2921;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--cream);
+    padding: 4rem 8rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    background: var(--warm-white);
+    text-align: center;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .testimonial-card {
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .testimonial-stars {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .star {
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--charcoal);
+    text-align: center;
+    padding: 7rem 8rem;
+  }
+
+  .newsletter-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .newsletter-label::before, .newsletter-label::after {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .newsletter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 300;
+    color: var(--warm-white);
+    margin-bottom: 1rem;
+  }
+
+  .newsletter-desc {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-right: none;
+    color: var(--warm-white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.5rem;
+    outline: none;
+  }
+
+  .newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+  .newsletter-input:focus { border-color: var(--gold); }
+
+  .newsletter-btn {
+    background: var(--gold);
+    color: var(--charcoal);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 1.75rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-weight: 500;
+  }
+
+  .newsletter-btn:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    padding: 5rem 8rem 3rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.3em;
+    color: var(--warm-white);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-brand .logo span { color: var(--gold); }
+
+  .footer-brand p {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.35);
+    max-width: 28ch;
+    margin-bottom: 2rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+
+  .social-link:hover { border-color: var(--gold); }
+
+  .social-link svg {
+    width: 14px;
+    height: 14px;
+    stroke: rgba(255,255,255,0.5);
+    fill: none;
+    transition: stroke 0.3s;
+  }
+
+  .social-link:hover svg { stroke: var(--gold); }
+
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .footer-col a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: rgba(255,255,255,0.7); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-legal a {
+    text-decoration: none;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.2);
+    transition: color 0.3s;
+  }
+
+  .footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.25s; opacity: 0; }
+  .delay-3 { animation-delay: 0.4s; opacity: 0; }
+  .delay-4 { animation-delay: 0.55s; opacity: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MAISON<span>·</span>VELA</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#new">New Arrivals</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <svg viewBox="0 0 24 24" stroke-width="1.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg viewBox="0 0 24 24" stroke-width="1.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <svg viewBox="0 0 24 24" stroke-width="1.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="hero-tag animate-in">SS 2026 Collection</div>
+    <h1 class="hero-title animate-in delay-1">Dressed in<br><em>Quiet</em><br>Confidence</h1>
+    <p class="hero-desc animate-in delay-2">Garments shaped by intention. Each piece in our Spring collection embodies restraint, crafted from the finest European fabrics with care that outlasts seasons.</p>
+    <div style="display: flex; gap: 1.25rem;" class="animate-in delay-3">
+      <a href="#collections" class="btn-primary">
+        Shop Collection
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#story" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;top:0;left:0;">
+      <!-- Background -->
+      <rect width="600" height="700" fill="#1A1814"/>
+      <!-- Soft warm light effect -->
+      <ellipse cx="300" cy="280" rx="220" ry="300" fill="rgba(184,149,90,0.06)"/>
+
+      <!-- Abstract female silhouette wearing a flowing coat -->
+      <!-- Body/figure -->
+      <ellipse cx="300" cy="130" rx="42" ry="42" fill="#2C2921" stroke="#3A3530" stroke-width="1"/>
+      <!-- Face/head detail -->
+      <ellipse cx="300" cy="125" rx="28" ry="30" fill="#B8955A" opacity="0.4"/>
+
+      <!-- Flowing long coat - main garment -->
+      <path d="M230,170 Q240,165 260,168 L300,172 L340,168 Q360,165 370,170
+               L380,200 Q390,250 395,320
+               Q398,380 392,440 Q388,490 382,520
+               L360,560 Q330,580 300,582 Q270,580 240,560
+               L218,520 Q212,490 208,440 Q202,380 205,320
+               Q210,250 220,200 Z"
+            fill="#2A2725" stroke="#3A3530" stroke-width="0.5"/>
+
+      <!-- Coat lapels -->
+      <path d="M260,168 Q270,175 280,195 L300,210 L320,195 Q330,175 340,168"
+            fill="#323028" stroke="#4A4540" stroke-width="0.5"/>
+
+      <!-- Coat texture/fold lines -->
+      <path d="M250,200 Q248,280 252,360 Q255,420 260,490"
+            stroke="#3A3530" stroke-width="1" fill="none" opacity="0.6"/>
+      <path d="M350,200 Q352,280 348,360 Q345,420 340,490"
+            stroke="#3A3530" stroke-width="1" fill="none" opacity="0.6"/>
+
+      <!-- Belt -->
+      <rect x="260" y="290" width="80" height="16" rx="2" fill="#B8955A" opacity="0.7"/>
+      <rect x="295" y="288" width="10" height="20" rx="1" fill="#8A6D3F" opacity="0.9"/>
+
+      <!-- Arm left -->
+      <path d="M230,170 Q215,185 205,210 Q195,240 200,280 L220,285 Q222,250 228,225 Q234,200 240,185 Z"
+            fill="#2A2725" stroke="#3A3530" stroke-width="0.5"/>
+      <!-- Arm right -->
+      <path d="M370,170 Q385,185 395,210 Q405,240 400,280 L380,285 Q378,250 372,225 Q366,200 360,185 Z"
+            fill="#2A2725" stroke="#3A3530" stroke-width="0.5"/>
+
+      <!-- Collar/scarf detail -->
+      <path d="M268,168 Q278,155 300,150 Q322,155 332,168"
+            stroke="#B8955A" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+      <!-- Subtle fabric texture lines on coat -->
+      <path d="M265,340 Q268,380 272,420 Q275,460 280,500"
+            stroke="#333030" stroke-width="1.2" fill="none"/>
+      <path d="M335,340 Q332,380 328,420 Q325,460 320,500"
+            stroke="#333030" stroke-width="1.2" fill="none"/>
+
+      <!-- Bottom of coat - flare -->
+      <path d="M218,520 Q230,540 240,560 Q270,580 300,582 Q330,580 360,560 L372,520"
+            stroke="#3A3530" stroke-width="1" fill="none"/>
+
+      <!-- Gold accent lines -->
+      <line x1="180" y1="580" x2="420" y2="580" stroke="#B8955A" stroke-width="0.5" opacity="0.4"/>
+      <line x1="200" y1="590" x2="400" y2="590" stroke="#B8955A" stroke-width="0.3" opacity="0.25"/>
+
+      <!-- Decorative corner elements -->
+      <path d="M40,40 L80,40 L80,44 L44,44 L44,80 L40,80 Z" fill="#B8955A" opacity="0.4"/>
+      <path d="M560,40 L520,40 L520,44 L556,44 L556,80 L560,80 Z" fill="#B8955A" opacity="0.4"/>
+      <path d="M40,660 L80,660 L80,656 L44,656 L44,620 L40,620 Z" fill="#B8955A" opacity="0.4"/>
+      <path d="M560,660 L520,660 L520,656 L556,656 L556,620 L560,620 Z" fill="#B8955A" opacity="0.4"/>
+
+      <!-- Product name tag visual -->
+      <rect x="60" y="580" width="90" height="45" rx="2" fill="rgba(184,149,90,0.08)" stroke="rgba(184,149,90,0.25)" stroke-width="0.5"/>
+      <text x="105" y="597" font-family="'Jost', sans-serif" font-size="6" fill="rgba(184,149,90,0.6)" text-anchor="middle" letter-spacing="2">MAISON VELA</text>
+      <text x="105" y="612" font-family="'Jost', sans-serif" font-size="8" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="1">The Celeste Coat</text>
+      <text x="105" y="625" font-family="'Jost', sans-serif" font-size="8" fill="rgba(184,149,90,0.7)" text-anchor="middle">$1,290</text>
+    </svg>
+
+    <div class="hero-badge">
+      <span>SS</span>
+      <span>2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">New Collection <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Free Shipping Over $200 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sustainable Fabrics <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Handcrafted in Europe <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Free Returns Within 30 Days <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Exclusive Members Offer <span class="marquee-dot"></span></span>
+    <span class="marquee-item">New Collection <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Free Shipping Over $200 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sustainable Fabrics <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Handcrafted in Europe <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Free Returns Within 30 Days <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Exclusive Members Offer <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="collections">
+  <div class="section-header">
+    <div>
+      <div class="section-label">New Arrivals</div>
+      <h2 class="section-title">The Spring Edit</h2>
+    </div>
+    <a href="#" class="btn-outline" style="margin-bottom: 0.5rem;">View All Pieces</a>
+  </div>
+
+  <div class="products-grid">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-image">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="400" fill="#EDE8DF"/>
+          <ellipse cx="150" cy="90" rx="30" ry="30" fill="#C8B89A" opacity="0.6"/>
+          <!-- Blouse silhouette -->
+          <path d="M95,110 Q105,105 130,108 L150,112 L170,108 Q195,105 205,110 L215,135 Q220,165 218,210 Q216,250 214,280 L86,280 Q84,250 82,210 Q80,165 85,135 Z" fill="#D4C9B8" stroke="#C0B5A4" stroke-width="0.5"/>
+          <path d="M118,108 Q130,120 145,130 L150,135 L155,130 Q170,120 182,108" fill="#CAC0AF" stroke="#B8AE9E" stroke-width="0.5"/>
+          <!-- Puff sleeves -->
+          <path d="M95,110 Q75,115 65,135 Q58,155 68,175 L90,170 Q85,155 90,140 Q95,125 100,118 Z" fill="#D4C9B8" stroke="#C0B5A4" stroke-width="0.5"/>
+          <path d="M205,110 Q225,115 235,135 Q242,155 232,175 L210,170 Q215,155 210,140 Q205,125 200,118 Z" fill="#D4C9B8" stroke="#C0B5A4" stroke-width="0.5"/>
+          <!-- Pearl buttons -->
+          <circle cx="150" cy="160" r="3" fill="#F0EDE8" stroke="#D0CDCA" stroke-width="0.5"/>
+          <circle cx="150" cy="190" r="3" fill="#F0EDE8" stroke="#D0CDCA" stroke-width="0.5"/>
+          <circle cx="150" cy="220" r="3" fill="#F0EDE8" stroke="#D0CDCA" stroke-width="0.5"/>
+          <!-- Bottom hem -->
+          <path d="M86,280 Q150,295 214,280" stroke="#C0B5A4" stroke-width="0.8" fill="none"/>
+          <text x="150" y="340" font-family="'Jost', sans-serif" font-size="9" fill="#9A9088" text-anchor="middle" letter-spacing="2">IVORY SILK</text>
+        </svg>
+        <div class="product-tag-overlay">New</div>
+        <div class="product-hover-btn">Add to Bag</div>
+      </div>
+      <div class="product-name">Céleste Silk Blouse</div>
+      <div class="product-meta">
+        <span class="product-material">100% Silk</span>
+        <span class="product-price">$385</span>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-image">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="400" fill="#2A2825"/>
+          <ellipse cx="150" cy="90" rx="30" ry="30" fill="#B8955A" opacity="0.3"/>
+          <!-- Wide leg trouser -->
+          <path d="M100,110 Q115,108 140,110 L150,112 L160,110 Q185,108 200,110 L205,140 Q208,180 206,240 Q204,290 200,340 L165,345 Q155,348 150,348 Q145,348 135,345 L100,340 Q96,290 94,240 Q92,180 95,140 Z" fill="#1E1D1B" stroke="#2E2C2A" stroke-width="0.5"/>
+          <!-- Center crease line -->
+          <line x1="150" y1="110" x2="150" y2="348" stroke="#2E2C2A" stroke-width="1.5" opacity="0.6"/>
+          <!-- Wide leg effect -->
+          <path d="M100,340 Q90,348 82,365 L118,370 L135,345 Z" fill="#1E1D1B" stroke="#2E2C2A" stroke-width="0.3"/>
+          <path d="M200,340 Q210,348 218,365 L182,370 L165,345 Z" fill="#1E1D1B" stroke="#2E2C2A" stroke-width="0.3"/>
+          <!-- Waistband -->
+          <rect x="100" y="108" width="100" height="18" rx="1" fill="#282624" stroke="#3A3836" stroke-width="0.5"/>
+          <!-- Gold buckle -->
+          <rect x="140" y="112" width="20" height="10" rx="1" fill="#B8955A" opacity="0.8"/>
+          <text x="150" y="340" font-family="'Jost', sans-serif" font-size="9" fill="#5A5654" text-anchor="middle" letter-spacing="2">CAVIAR BLACK</text>
+        </svg>
+        <div class="product-hover-btn">Add to Bag</div>
+      </div>
+      <div class="product-name">Lumière Wide-Leg Trouser</div>
+      <div class="product-meta">
+        <span class="product-material">Wool Crepe</span>
+        <span class="product-price">$490</span>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-image">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="400" fill="#E8E0D4"/>
+          <ellipse cx="150" cy="90" rx="30" ry="30" fill="#B8955A" opacity="0.4"/>
+          <!-- Structured blazer -->
+          <path d="M85,110 Q100,106 125,109 L150,112 L175,109 Q200,106 215,110 L225,145 Q230,185 228,240 Q226,285 222,320 L78,320 Q74,285 72,240 Q70,185 75,145 Z" fill="#C8BBA8" stroke="#B8AB98" stroke-width="0.5"/>
+          <!-- Left lapel -->
+          <path d="M125,109 Q120,118 115,140 L105,165 Q118,150 135,135 L150,125 Z" fill="#BEB2A0" stroke="#AEA290" stroke-width="0.5"/>
+          <!-- Right lapel -->
+          <path d="M175,109 Q180,118 185,140 L195,165 Q182,150 165,135 L150,125 Z" fill="#BEB2A0" stroke="#AEA290" stroke-width="0.5"/>
+          <!-- Pocket square hint -->
+          <path d="M195,175 Q205,170 210,175 Q206,182 198,185 Z" fill="#F5F0E8" opacity="0.8"/>
+          <!-- Collar line -->
+          <path d="M115,109 Q135,118 150,125 Q165,118 185,109" stroke="#AEA290" stroke-width="1" fill="none"/>
+          <!-- Button -->
+          <circle cx="150" cy="205" r="5" fill="#A89880" stroke="#988870" stroke-width="0.5"/>
+          <!-- Sleeve lines -->
+          <path d="M85,115 Q70,125 65,155 L80,158 Q78,140 88,130 Z" fill="#C8BBA8" stroke="#B8AB98" stroke-width="0.3"/>
+          <path d="M215,115 Q230,125 235,155 L220,158 Q222,140 212,130 Z" fill="#C8BBA8" stroke="#B8AB98" stroke-width="0.3"/>
+          <text x="150" y="355" font-family="'Jost', sans-serif" font-size="9" fill="#9A9088" text-anchor="middle" letter-spacing="2">SAND LINEN</text>
+        </svg>
+        <div class="product-tag-overlay">Bestseller</div>
+        <div class="product-hover-btn">Add to Bag</div>
+      </div>
+      <div class="product-name">Soleil Structured Blazer</div>
+      <div class="product-meta">
+        <span class="product-material">Belgian Linen</span>
+        <span class="product-price">$675</span>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-image">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="400" fill="#3C3830"/>
+          <ellipse cx="150" cy="90" rx="30" ry="30" fill="#D4AE74" opacity="0.3"/>
+          <!-- Midi skirt -->
+          <path d="M108,110 Q130,107 150,108 Q170,107 192,110 L198,135 Q205,165 208,210 Q212,255 210,300 Q205,340 198,370 L102,370 Q95,340 90,300 Q88,255 92,210 Q95,165 102,135 Z" fill="#4A453C" stroke="#5A554C" stroke-width="0.5"/>
+          <!-- Waistband -->
+          <rect x="108" y="108" width="84" height="20" rx="2" fill="#3C3730" stroke="#5A554C" stroke-width="0.5"/>
+          <!-- Pleat lines -->
+          <path d="M125,128 Q123,195 120,260 Q118,310 115,360" stroke="#5A554C" stroke-width="1" fill="none"/>
+          <path d="M150,128 Q150,195 150,260 Q150,310 150,360" stroke="#5A554C" stroke-width="1" fill="none"/>
+          <path d="M175,128 Q177,195 180,260 Q182,310 185,360" stroke="#5A554C" stroke-width="1" fill="none"/>
+          <!-- Midi length hem shadow -->
+          <path d="M102,370 Q150,382 198,370" stroke="#5A554C" stroke-width="1" fill="none"/>
+          <!-- Gold clasp detail -->
+          <rect x="143" y="113" width="14" height="8" rx="1" fill="#B8955A" opacity="0.8"/>
+          <text x="150" y="392" font-family="'Jost', sans-serif" font-size="9" fill="#6A6560" text-anchor="middle" letter-spacing="2">FOREST MOSS</text>
+        </svg>
+        <div class="product-hover-btn">Add to Bag</div>
+      </div>
+      <div class="product-name">Aubade Pleated Midi Skirt</div>
+      <div class="product-meta">
+        <span class="product-material">Silk Charmeuse</span>
+        <span class="product-price">$420</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="new" style="padding: 7rem 0;">
+  <div class="categories-header">
+    <div class="section-label">Shop By</div>
+    <h2 class="section-title">Browse Categories</h2>
+  </div>
+  <div class="categories-scroll">
+    <!-- Outerwear -->
+    <div class="category-card">
+      <div class="category-image">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <rect width="400" height="500" fill="#1A1814"/>
+          <ellipse cx="200" cy="200" rx="180" ry="220" fill="rgba(184,149,90,0.05)"/>
+          <ellipse cx="200" cy="100" rx="35" ry="35" fill="#2C2921"/>
+          <!-- Overcoat shape -->
+          <path d="M130,125 Q150,120 175,123 L200,127 L225,123 Q250,120 270,125 L285,165 Q295,215 292,290 Q290,350 285,420 L115,420 Q110,350 108,290 Q105,215 115,165 Z" fill="#282520" stroke="#3A3530" stroke-width="0.5"/>
+          <path d="M165,123 Q175,135 190,148 L200,155 L210,148 Q225,135 235,123" fill="#242220" stroke="#3A3530" stroke-width="0.5"/>
+          <path d="M130,130 Q110,142 102,168 Q95,198 108,228 L128,222 Q120,200 125,182 Q130,162 140,148 Z" fill="#282520"/>
+          <path d="M270,130 Q290,142 298,168 Q305,198 292,228 L272,222 Q280,200 275,182 Q270,162 260,148 Z" fill="#282520"/>
+          <rect x="175" y="278" width="50" height="14" rx="2" fill="#B8955A" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="category-info">
+        <div class="category-name">Outerwear</div>
+        <div class="category-count">24 pieces</div>
+      </div>
+    </div>
+    <!-- Ready to Wear -->
+    <div class="category-card">
+      <div class="category-image">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <rect width="400" height="500" fill="#EDE8DF"/>
+          <ellipse cx="200" cy="180" rx="200" ry="240" fill="rgba(184,149,90,0.08)"/>
+          <ellipse cx="200" cy="100" rx="35" ry="35" fill="#D4C9B5" opacity="0.8"/>
+          <!-- Midi dress -->
+          <path d="M148,122 Q168,118 188,120 L200,122 L212,120 Q232,118 252,122 L262,150 Q270,185 268,250 Q265,310 258,380 Q240,405 200,410 Q160,405 142,380 Q135,310 132,250 Q130,185 138,150 Z" fill="#D0C4B2" stroke="#C0B4A2" stroke-width="0.5"/>
+          <!-- Bodice seam -->
+          <path d="M148,122 Q165,142 195,155 L200,158 L205,155 Q235,142 252,122" stroke="#C0B4A2" stroke-width="0.8" fill="none"/>
+          <!-- Thin belt -->
+          <rect x="165" y="210" width="70" height="8" rx="4" fill="#B8955A" opacity="0.7"/>
+          <!-- Dress flow lines -->
+          <path d="M168,218 Q165,280 162,340 Q160,370 155,395" stroke="#C0B4A2" stroke-width="0.8" fill="none" opacity="0.5"/>
+          <path d="M232,218 Q235,280 238,340 Q240,370 245,395" stroke="#C0B4A2" stroke-width="0.8" fill="none" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="category-info">
+        <div class="category-name">Ready to Wear</div>
+        <div class="category-count">62 pieces</div>
+      </div>
+    </div>
+    <!-- Accessories -->
+    <div class="category-card">
+      <div class="category-image">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <rect width="400" height="500" fill="#2C2620"/>
+          <ellipse cx="200" cy="230" rx="160" ry="180" fill="rgba(184,149,90,0.07)"/>
+          <!-- Structured bag -->
+          <rect x="110" y="180" width="180" height="150" rx="4" fill="#1E1C18" stroke="#3A3530" stroke-width="0.8"/>
+          <!-- Bag flap -->
+          <path d="M110,180 Q115,145 200,138 Q285,145 290,180" fill="#242220" stroke="#3A3530" stroke-width="0.8"/>
+          <!-- Gold hardware -->
+          <rect x="182" y="160" width="36" height="8" rx="2" fill="#B8955A"/>
+          <circle cx="200" cy="180" r="6" fill="#B8955A" stroke="#8A6D3F" stroke-width="0.5"/>
+          <!-- Handle -->
+          <path d="M155,180 Q155,155 200,150 Q245,155 245,180" stroke="#B8955A" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Stitching detail -->
+          <rect x="118" y="188" width="164" height="134" rx="3" fill="none" stroke="#3A3530" stroke-width="0.5" stroke-dasharray="4,3"/>
+          <!-- Bottom feet -->
+          <circle cx="132" cy="326" r="5" fill="#B8955A" opacity="0.7"/>
+          <circle cx="268" cy="326" r="5" fill="#B8955A" opacity="0.7"/>
+          <text x="200" y="430" font-family="'Jost', sans-serif" font-size="10" fill="#6A6058" text-anchor="middle" letter-spacing="3">ACCESSORIES</text>
+        </svg>
+      </div>
+      <div class="category-info">
+        <div class="category-name">Accessories</div>
+        <div class="category-count">38 pieces</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<section class="editorial" id="story" style="padding: 0;">
+  <div class="editorial-content">
+    <div class="editorial-tag">Craftsmanship</div>
+    <h2 class="editorial-title">Made with <em>intention</em>, worn with meaning</h2>
+    <p class="editorial-text">Every Maison Vela garment begins with a single question: what does a woman truly need? We source only the finest European fabrics, partner with artisan workshops in Lisbon and Lyon, and refuse shortcuts. The result is clothing that earns its place in a wardrobe for decades.</p>
+    <a href="#" class="btn-outline" style="border-color: rgba(255,255,255,0.2); color: var(--warm-white);">
+      Read Our Story
+    </a>
+  </div>
+  <div class="editorial-visual">
+    <svg viewBox="0 0 500 550" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <rect width="500" height="550" fill="#252220"/>
+      <ellipse cx="250" cy="220" rx="200" ry="230" fill="rgba(184,149,90,0.05)"/>
+      <!-- Atelier scene - hands working on fabric -->
+      <!-- Table surface -->
+      <rect x="0" y="350" width="500" height="200" fill="#1E1C18" rx="0"/>
+      <line x1="0" y1="350" x2="500" y2="350" stroke="#3A3530" stroke-width="1"/>
+
+      <!-- Fabric being draped -->
+      <path d="M60,200 Q120,180 200,190 Q280,200 350,185 Q420,175 460,195 L480,250 Q440,265 380,255 Q300,245 220,260 Q140,270 80,258 Q40,250 30,238 Z" fill="#4A453C" opacity="0.8"/>
+      <!-- Fabric sheen -->
+      <path d="M80,210 Q140,198 210,207 Q280,216 340,204" stroke="#6A6258" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+      <!-- Scissors -->
+      <path d="M240,280 Q245,260 255,250 Q262,243 268,248 Q272,253 266,260 Q260,267 255,275 Z" fill="#8A8580" stroke="#6A6560" stroke-width="0.5"/>
+      <path d="M240,280 Q235,260 225,250 Q218,243 212,248 Q208,253 214,260 Q220,267 225,275 Z" fill="#8A8580" stroke="#6A6560" stroke-width="0.5"/>
+      <circle cx="240" cy="282" r="6" fill="#706C68" stroke="#5A5855" stroke-width="0.5"/>
+
+      <!-- Thimble -->
+      <ellipse cx="310" cy="295" rx="12" ry="15" fill="#B8955A" opacity="0.7"/>
+      <path d="M298,290 Q310,280 322,290" stroke="#8A6D3F" stroke-width="0.5" fill="none"/>
+      <ellipse cx="310" cy="282" rx="9" ry="4" fill="#8A6D3F" opacity="0.5"/>
+
+      <!-- Needle and thread -->
+      <path d="M160,260 Q170,280 178,310 Q185,335 182,360" stroke="#D4AE74" stroke-width="1" fill="none"/>
+      <path d="M178,258 L182,272" stroke="#C8C4C0" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Measuring tape -->
+      <path d="M80,340 Q160,330 240,335 Q310,340 390,328" stroke="#B8B4B0" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+
+      <!-- Corner decorations -->
+      <path d="M30,30 L70,30 L70,33 L33,33 L33,70 L30,70 Z" fill="#B8955A" opacity="0.3"/>
+      <path d="M470,30 L430,30 L430,33 L467,33 L467,70 L470,70 Z" fill="#B8955A" opacity="0.3"/>
+
+      <!-- Text overlay -->
+      <text x="250" y="460" font-family="'Cormorant Garamond', serif" font-size="16" fill="rgba(184,149,90,0.4)" text-anchor="middle" letter-spacing="4" font-style="italic">Atelier, Lyon</text>
+      <text x="250" y="480" font-family="'Jost', sans-serif" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle" letter-spacing="3">EST. 2008</text>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">18</div>
+    <div class="stat-label">Years of Craft</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">47</div>
+    <div class="stat-label">Countries Shipped</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">124</div>
+    <div class="stat-label">Artisan Partners</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">92%</div>
+    <div class="stat-label">Natural Fibres Used</div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div style="text-align: center;">
+    <div class="section-label" style="justify-content: center;">Client Reviews</div>
+    <h2 class="section-title">Worn and Loved</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"The Celeste Coat is the piece I had been searching for years. The weight, the drape, the silence of the fabric — it feels like armour and softness at once."</p>
+      <div class="testimonial-author">— Margot H., Paris</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"I've bought from Maison Vela for six years. Nothing else compares. The craftsmanship is visible in every seam, every button, every considered choice."</p>
+      <div class="testimonial-author">— Isabelle R., London</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"These are the clothes I reach for on days when I want to feel fully myself. They don't shout — they whisper. And everyone hears."</p>
+      <div class="testimonial-author">— Elena V., Milan</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="newsletter-label">Stay Close</div>
+  <h2 class="newsletter-title">Join the Maison</h2>
+  <p class="newsletter-desc">Be first to receive new collections, exclusive invitations<br>and quiet notes from our atelier.</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">MAISON<span>·</span>VELA</div>
+      <p>Luxury clothing crafted with intention in the ateliers of Lyon and Lisbon. Worn by women who choose presence over noise.</p>
+      <div class="social-links">
+        <div class="social-link">
+          <svg viewBox="0 0 24 24" stroke-width="1.3"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="social-link">
+          <svg viewBox="0 0 24 24" stroke-width="1.3"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </div>
+        <div class="social-link">
+          <svg viewBox="0 0 24 24" stroke-width="1.3"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#">Spring Summer 2026</a></li>
+        <li><a href="#">Autumn Winter 2025</a></li>
+        <li><a href="#">Archive</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Outerwear</a></li>
+        <li><a href="#">Dresses & Skirts</a></li>
+        <li><a href="#">Tops & Blouses</a></li>
+        <li><a href="#">Trousers</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Maison</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Atelier</a></li>
+        <li><a href="#">Stockists</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Maison Vela. All rights reserved.</p>
+    <ul class="footer-legal">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Cookie Settings</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        entry.target.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .category-card, .stat-item, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    observer.observe(el);
+  });
+
+  // Newsletter button interaction
+  document.querySelector('.newsletter-btn').addEventListener('click', function() {
+    const input = document.querySelector('.newsletter-input');
+    if (input.value.includes('@')) {
+      this.textContent = 'Welcome ✓';
+      this.style.background = '#4A6D40';
+      this.style.color = '#E8F4E8';
+      input.value = '';
+    } else {
+      input.style.borderColor = '#B85A5A';
+      setTimeout(() => input.style.borderColor = '', 1500);
+    }
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 1px 20px rgba(0,0,0,0.08)' : 'none';
+  });
+</script>
+</body>
+</html>
